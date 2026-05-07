@@ -1,0 +1,44 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+android {
+    namespace = "com.example.flutterapi"
+    compileSdk = 34 // แนะนำให้ใส่เลข 34 ไปเลยครับ
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        // เปลี่ยนจาก VERSION_1_8 เป็น VERSION_21
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+
+    kotlinOptions {
+        // เปลี่ยนจาก VERSION_1_8 เป็น "21"
+        jvmTarget = "21"
+    }
+
+    defaultConfig {
+        applicationId = "com.example.flutterapi"
+        minSdkVersion = flutter.minSdkVersion
+        targetSdk = 34 // แนะนำให้ใส่เลข 34
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+    
+
+    buildTypes {
+        release {
+            // TODO: Add your own signing config for the release build.
+            // Signing with the debug keys for now, so `flutter run --release` works.
+            signingConfig = signingConfigs.debug
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}
